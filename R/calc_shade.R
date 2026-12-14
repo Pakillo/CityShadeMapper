@@ -45,9 +45,7 @@ calc_shade <- function(height.mat = NULL,
 
   shademat <- round(shademat*100, digits = 0)
 
-  shaderas <- matrix_to_terra(t(shademat), crs = crs, extent = extent)
-
-  shaderas <- terra::flip(shaderas, direction = "horizontal")
+  shaderas <- matrix_to_terra(shademat, crs = crs, extent = extent)
 
   if (!is.null(filename)) {
     terra::writeRaster(shaderas, filename = filename, datatype = "INT1U")
